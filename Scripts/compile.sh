@@ -40,7 +40,7 @@ add_matches() {
     for f in $pattern; do files+=("$f"); done
   fi
 }
-for pattern in "${SOURCES[@]}"; do add_matches ".upstream/src/$pattern"; done
+for pattern in ${SOURCES[@]+"${SOURCES[@]}"}; do add_matches ".upstream/src/$pattern"; done
 for pattern in ${SHIM_SOURCES[@]+"${SHIM_SOURCES[@]}"}; do add_matches "$pattern"; done
 [ ${#files[@]} -gt 0 ] || { echo "no sources matched" >&2; exit 1; }
 include_flags=(); for i in ${INCLUDES[@]+"${INCLUDES[@]}"}; do include_flags+=("-I$i"); done
