@@ -1,0 +1,4 @@
+module CBox3D {
+    header "CBox3D.h"
+    export *
+}
